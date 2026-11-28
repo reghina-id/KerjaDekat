@@ -1,0 +1,534 @@
+
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { useState } from 'react'
+import {
+  ArrowRight,
+  BadgeCheck,
+  Briefcase,
+  Clock,
+  HandCoins,
+  MapPin,
+  MessageCircle,
+  Search,
+  ShieldCheck,
+  Store,
+  UserRound,
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { CategoryIcon } from '@/components/category-icon'
+import { JobCard } from '@/components/job-card'
+import { DemoNotice } from '@/components/demo-notice'
+import { categories, jobs } from '@/data/jobs'
+
+export const Route = createFileRoute('/')({
+  component: Home,
+})
+
+const img = (file: string, w: number) =>
+  `/.netlify/images?url=/img/${file}&w=${w}&fm=webp&q=78`
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <Categories />
+      <LatestJobs />
+      <HowItWorks />
+      <Audience />
+      <Trust />
+      <FinalCta />
+    </>
+  )
+}
+
+function Hero() {
+  const navigate = useNavigate()
+  const [q, setQ] = useState('')
+
+  return (
+    <section className="relative overflow-hidden bg-navy text-white">
+      <div
+        className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -right-32 -bottom-40 size-[28rem] rounded-full bg-green/20 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto grid max-w-content items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15">
+            <MapPin className="size-3.5 text-green" aria-hidden="true" />
+            Khusus wilayah Kota Medan
+          </p>
+
+          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
+            Temukan Kerja,
+            <br />
+            <span className="text-green">Dapatkan Penghasilan</span>
+          </h1>
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+            KerjaDekat mempertemukan pencari kerja dengan UMKM dan pemilik usaha
+            di sekitar Anda. Kerja harian, mingguan, atau freelance — dekat dari
+            rumah, jelas upahnya.
+          </p>
+
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault()
+              navigate({
+                to: '/lowongan',
+                search: { q: q.trim() || undefined },
+              })
+            }}
+            className="mt-8 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-2xl shadow-navy-deep/40 sm:flex-row"
+          >
+            <label htmlFor="hero-search" className="sr-only">
+              Cari pekerjaan
+            </label>
+
+            <div className="flex flex-1 items-center gap-2 px-3">
+              <Search
+                className="size-5 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <input
+                id="hero-search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Coba: barista, kurir, desain…"
+                className="h-12 w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              className="h-12 rounded-xl bg-green px-6 text-base font-semibold text-navy-deep hover:bg-green/90"
+            >
+              Cari Kerja
+            </Button>
+          </form>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 border-white/25 bg-white/5 text-white hover:bg-white/15 hover:text-white"
+            >
+              <Link to="/daftar" search={{ peran: 'pencari' }}>
+                <UserRound className="size-4" aria-hidden="true" />
+                Daftar Pencari Kerja
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 border-white/25 bg-white/5 text-white hover:bg-white/15 hover:text-white"
+            >
+              <Link to="/daftar" search={{ peran: 'pemberi' }}>
+                <Store className="size-4" aria-hidden="true" />
+                Daftar Pemberi Kerja
+              </Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+          <div className="overflow-hidden rounded-3xl ring-1 ring-white/15 shadow-2xl">
+            <img
+              src={img('hero.png', 900)}
+              srcSet={`${img('hero.png', 600)} 600w, ${img('hero.png', 900)} 900w, ${img('hero.png', 1200)} 1200w`}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              width={1200}
+              height={896}
+              alt="Pemilik kedai kopi dan barista muda bekerja bersama"
+              className="aspect-[4/3] w-full object-cover"
+              fetchPriority="high"
+            />
+          </div>
+
+          <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 text-foreground shadow-xl sm:-left-6">
+            <span className="grid size-10 place-items-center rounded-xl bg-green-soft text-[oklch(0.45_0.13_152)]">
+              <HandCoins className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs text-muted-foreground">
+                Contoh upah harian
+              </p>
+              <p className="text-sm font-bold text-navy">
+                Rp100.000 – Rp150.000
+              </p>
+            </div>
+          </div>
+
+          <div className="absolute -top-4 right-4 hidden items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-navy shadow-lg sm:flex">
+            <span className="size-2 rounded-full bg-green" aria-hidden="true" />
+            Kerja dekat rumah
+          </div>
+        </div>
+      </div>
+
+      <div className="relative border-t border-white/10 bg-navy-deep/40">
+        <dl className="mx-auto grid max-w-content grid-cols-3 gap-4 px-4 py-6 text-center sm:px-6">
+          {[
+            ['3 jenis', 'Harian, mingguan, freelance'],
+            ['21', 'Kecamatan di Kota Medan'],
+            ['Gratis', 'Untuk pencari kerja'],
+          ].map(([v, l]) => (
+            <div key={l}>
+              <dt className="sr-only">{l}</dt>
+              <dd className="text-xl font-extrabold text-white sm:text-2xl">
+                {v}
+              </dd>
+              <dd className="mt-0.5 text-xs text-white/60 sm:text-sm">
+                {l}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  desc,
+  action,
+}: {
+  eyebrow: string
+  title: string
+  desc?: string
+  action?: React.ReactNode
+}) {
+  return (
+    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="max-w-2xl">
+        <p className="text-sm font-bold uppercase tracking-wider text-[oklch(0.5_0.14_152)]">
+          {eyebrow}
+        </p>
+        <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">
+          {title}
+        </h2>
+        {desc && <p className="mt-3 text-muted-foreground">{desc}</p>}
+      </div>
+      {action}
+    </div>
+  )
+}
+
+function Categories() {
+  return (
+    <section className="mx-auto max-w-content px-4 pt-20 pb-6 sm:px-6">
+      <SectionHeading
+        eyebrow="Kategori"
+        title="Pilih bidang yang Anda kuasai"
+        desc="Dari dapur sampai desain, banyak usaha di Medan butuh bantuan tenaga kerja."
+      />
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {categories.map((c) => {
+          const count = jobs.filter((j) => j.category === c.id).length
+
+          return (
+            <Link
+              key={c.id}
+              to="/lowongan"
+              search={{ kategori: c.id }}
+              className="group flex items-center gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-green hover:bg-green-soft/50 motion-reduce:transition-none"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-white transition-colors group-hover:bg-green group-hover:text-navy-deep">
+                <CategoryIcon id={c.id} className="size-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-bold text-navy">
+                  {c.label}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {count} contoh lowongan
+                </span>
+              </span>
+            </Link>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+function LatestJobs() {
+  const latest = [...jobs]
+    .sort((a, b) => a.postedDaysAgo - b.postedDaysAgo)
+    .slice(0, 6)
+
+  return (
+    <section className="mx-auto max-w-content px-4 py-16 sm:px-6">
+      <SectionHeading
+        eyebrow="Lowongan terbaru"
+        title="Pekerjaan di sekitar Medan"
+        action={
+          <Button asChild variant="outline" className="border-navy/20 text-navy">
+            <Link to="/lowongan">
+              Lihat semua lowongan
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        }
+      />
+
+      <DemoNotice className="mb-6" />
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {latest.map((job) => (
+          <JobCard key={job.id} job={job} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function HowItWorks() {
+  const steps = [
+    {
+      icon: Search,
+      title: 'Cari lowongan',
+      desc: 'Gunakan kolom pencarian atau filter kategori dan jenis kerja yang Anda inginkan.',
+    },
+    {
+      icon: Briefcase,
+      title: 'Baca detailnya',
+      desc: 'Lihat upah, jadwal, lokasi, dan syarat dengan jelas sebelum melamar.',
+    },
+    {
+      icon: MessageCircle,
+      title: 'Kirim lamaran',
+      desc: 'Isi formulir singkat. Pemberi kerja menghubungi Anda lewat WhatsApp.',
+    },
+    {
+      icon: HandCoins,
+      title: 'Mulai bekerja',
+      desc: 'Kerjakan tugasnya dan terima upah sesuai kesepakatan.',
+    },
+  ]
+
+  return (
+    <section className="bg-secondary/60 py-20">
+      <div className="mx-auto max-w-content px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="Cara kerja"
+          title="Empat langkah mudah"
+          desc="Tidak perlu CV panjang. Cukup data singkat dan nomor WhatsApp aktif."
+        />
+
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="relative rounded-2xl border bg-card p-6"
+            >
+              <span className="absolute top-5 right-5 text-4xl font-extrabold text-secondary">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+
+              <span className="grid size-12 place-items-center rounded-xl bg-green-soft text-[oklch(0.45_0.13_152)]">
+                <s.icon className="size-6" aria-hidden="true" />
+              </span>
+
+              <h3 className="mt-5 text-lg font-bold text-navy">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {s.desc}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Audience() {
+  return (
+    <section className="mx-auto grid max-w-content gap-5 px-4 py-20 sm:px-6 md:grid-cols-2">
+      <div className="flex flex-col rounded-3xl border bg-card p-8">
+        <span className="grid size-12 place-items-center rounded-xl bg-navy text-white">
+          <UserRound className="size-6" aria-hidden="true" />
+        </span>
+
+        <h2 className="mt-5 text-2xl font-extrabold text-navy">
+          Untuk pencari kerja
+        </h2>
+
+        <p className="mt-2 text-muted-foreground">
+          Mahasiswa, ibu rumah tangga, lulusan baru, atau siapa saja yang ingin
+          penghasilan tambahan.
+        </p>
+
+        <ul className="mt-5 space-y-2.5 text-sm">
+          {[
+            'Gratis, tanpa biaya pendaftaran',
+            'Pilih kerja dekat tempat tinggal',
+            'Jadwal fleksibel sesuai waktu luang',
+          ].map((t) => (
+            <li key={t} className="flex gap-2">
+              <BadgeCheck
+                className="size-5 shrink-0 text-green"
+                aria-hidden="true"
+              />
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        <Button
+          asChild
+          className="mt-8 h-11 self-start bg-green font-semibold text-navy-deep hover:bg-green/90"
+        >
+          <Link to="/daftar" search={{ peran: 'pencari' }}>
+            Daftar sebagai Pencari Kerja
+          </Link>
+        </Button>
+      </div>
+
+      <div className="relative flex flex-col overflow-hidden rounded-3xl bg-navy p-8 text-white">
+        <div
+          className="absolute -top-20 -right-20 size-64 rounded-full bg-green/20 blur-2xl"
+          aria-hidden="true"
+        />
+
+        <span className="relative grid size-12 place-items-center rounded-xl bg-green text-navy-deep">
+          <Store className="size-6" aria-hidden="true" />
+        </span>
+
+        <h2 className="relative mt-5 text-2xl font-extrabold">
+          Untuk pemberi kerja & UMKM
+        </h2>
+
+        <p className="relative mt-2 text-white/70">
+          Warung, kafe, toko, katering, hingga usaha rumahan yang butuh tenaga
+          tambahan dengan cepat.
+        </p>
+
+        <ul className="relative mt-5 space-y-2.5 text-sm">
+          {[
+            'Pasang lowongan dalam 5 menit',
+            'Temukan pekerja dari sekitar lokasi usaha',
+            'Cocok untuk kebutuhan mendadak',
+          ].map((t) => (
+            <li key={t} className="flex gap-2">
+              <BadgeCheck
+                className="size-5 shrink-0 text-green"
+                aria-hidden="true"
+              />
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        <div className="relative mt-8 flex flex-wrap gap-2">
+          <Button
+            asChild
+            className="h-11 bg-white font-semibold text-navy hover:bg-white/90"
+          >
+            <Link to="/pasang-lowongan">Pasang Lowongan</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="outline"
+            className="h-11 border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"
+          >
+            <Link to="/daftar" search={{ peran: 'pemberi' }}>
+              Daftar Pemberi Kerja
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Trust() {
+  const items = [
+    {
+      icon: ShieldCheck,
+      title: 'Lowongan ditinjau',
+      desc: 'Setiap lowongan dari pemberi kerja dicek tim kami sebelum ditayangkan.',
+    },
+    {
+      icon: HandCoins,
+      title: 'Upah ditulis jelas',
+      desc: 'Besaran dan cara pembayaran tercantum sejak awal, tanpa biaya tersembunyi.',
+    },
+    {
+      icon: Clock,
+      title: 'Respons cepat',
+      desc: 'Komunikasi langsung lewat WhatsApp agar kebutuhan mendadak cepat terisi.',
+    },
+  ]
+
+  return (
+    <section className="border-y bg-secondary/40">
+      <div className="mx-auto grid max-w-content gap-8 px-4 py-14 sm:px-6 md:grid-cols-3">
+        {items.map((it) => (
+          <div key={it.title} className="flex gap-4">
+            <it.icon
+              className="size-7 shrink-0 text-green"
+              aria-hidden="true"
+            />
+            <div>
+              <h3 className="font-bold text-navy">{it.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{it.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function FinalCta() {
+  return (
+    <section className="mx-auto max-w-content px-4 py-20 sm:px-6">
+      <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center text-white sm:px-12">
+        <div
+          className="bg-grid absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+
+        <div className="relative">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Kerja ada di dekat Anda.{' '}
+            <span className="text-green">Mulai hari ini.</span>
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-xl text-white/70">
+            Lihat contoh lowongan atau daftarkan diri Anda agar tim KerjaDekat
+            bisa menghubungi Anda.
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button
+              asChild
+              className="h-12 bg-green px-6 text-base font-semibold text-navy-deep hover:bg-green/90"
+            >
+              <Link to="/lowongan">Cari Kerja Sekarang</Link>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              className="h-12 border-white/25 bg-transparent px-6 text-base text-white hover:bg-white/10 hover:text-white"
+            >
+              <Link to="/pasang-lowongan">Pasang Lowongan</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
